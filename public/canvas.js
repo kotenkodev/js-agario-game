@@ -54,6 +54,6 @@ canvas.addEventListener('mousemove', (event) => {
     yVector = 1 - (angleDeg + 90) / 90;
   }
 
-  player.xVector = xVector;
-  player.yVector = yVector;
+  player.xVector = xVector ? xVector : 0.1;
+  player.yVector = yVector ? yVector : 0.1;
 });

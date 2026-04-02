@@ -18,6 +18,7 @@ const settings = {
 };
 
 const players = [];
+const playersForUsers = [];
 
 let tickTockInterval;
 
@@ -43,14 +44,18 @@ io.on('connection', (socket) => {
     const playerData = new PlayerData(playerObj.playerName, settings);
     player = new Player(socket.id, playerConfig, playerData);
     players.push(player);
+    playersForUsers.push(player);
 
-    callback(orbs);
+    callback({ orbs, indexInPlayers: playersForUsers.length - 1 });
   });
 
   socket.on('tock', (data) => {
-    speed = player.playerConfig.speed;
-    xV = player.playerConfig.xVector = data.xVector;
-    yV = player.playerConfig.yVector = data.yVector;
+    if (!player.playerConfig || !player.playerData) {
+      return;
+    }
+    const speed = player.playerConfig.speed;
+    const xV = (player.playerConfig.xVector = data.xVector);
+    const yV = (player.playerConfig.yVector = data.yVector);
 
     if ((player.playerData.locX < 5 && xV < 0) || (player.playerData.locX > 500 && xV > 0)) {
       player.playerData.locY -= speed * yV;

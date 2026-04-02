@@ -89,6 +89,18 @@ io.on('connection', (socket) => {
 
       io.to('game').emit('orbSwitch', orbData);
     }
+
+    const absorbedData = checkForPlayerCollisions(
+      player.playerData,
+      player.playerConfig,
+      players,
+      playersForUsers,
+      socket.id,
+    );
+
+    if (absorbedData) {
+      io.to('game').emit('playerAbsorbed', absorbedData);
+    }
   });
 
   socket.on('disconnect', () => {

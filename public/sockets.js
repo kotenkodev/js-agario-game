@@ -25,3 +25,8 @@ socket.on('tick', (playersArray) => {
 socket.on('orbSwitch', (orbData) => {
   orbs.splice(orbData.capturedOrbI, 1, orbData.newOrb);
 });
+
+socket.on('playerAbsorbed', (absorbData) => {
+  console.log('Player who absorbed', absorbData.absorber);
+  console.log('Player was absorbed another player', absorbData.absorbedBy);
+});

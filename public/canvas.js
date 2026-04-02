@@ -12,6 +12,9 @@ const draw = () => {
   context.translate(camX, camY);
 
   players.forEach((p) => {
+    if (!p.playerData) {
+      return;
+    }
     context.beginPath();
     context.fillStyle = p.playerData.color;
     context.arc(p.playerData.locX, p.playerData.locY, p.playerData.radius, 0, 2 * Math.PI);
@@ -32,7 +35,6 @@ const draw = () => {
 };
 
 canvas.addEventListener('mousemove', (event) => {
-  console.log(event);
   const mousePosition = {
     x: event.clientX,
     y: event.clientY,

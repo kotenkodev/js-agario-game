@@ -54,8 +54,8 @@ const checkForPlayerCollisions = (pData, pConfig, players, playersForUsers, play
             p.alive = false;
             pData.radius += p.playerData.radius * 0.25;
             const collisionData = {
-              absorbed: p.playerData.name,
-              absorbedBy: pData.name,
+              absorbed: p.playerData.playerName,
+              absorbedBy: pData.playerName,
             };
 
             if (pConfig.zoom > 1) {

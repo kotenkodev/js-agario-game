@@ -16,10 +16,12 @@ const init = async () => {
 };
 
 socket.on('tick', (playersArray) => {
-  console.log(playersArray);
   players = playersArray;
-  player.locX = players[player.indexInPlayers].playerData.locX;
-  player.locY = players[player.indexInPlayers].playerData.locY;
+  const currentPlayer = players[player.indexInPlayers];
+  if (currentPlayer && currentPlayer.playerData) {
+    player.locX = currentPlayer.playerData.locX;
+    player.locY = currentPlayer.playerData.locY;
+  }
 });
 
 socket.on('orbSwitch', (orbData) => {
@@ -29,4 +31,12 @@ socket.on('orbSwitch', (orbData) => {
 socket.on('playerAbsorbed', (absorbData) => {
   console.log('Player who absorbed', absorbData.absorber);
   console.log('Player was absorbed another player', absorbData.absorbedBy);
+});
+
+socket.on('updateLeaderboard', (leaderboardArray) => {
+  document.querySelector('.leader-board').innerHTML = '';
+  leaderboardArray.forEach((p) => {
+    document.querySelector('.leader-board').innerHTML +=
+      `<li class="leaderboard-player">${p.name} - ${p.score}</li>`;
+  });
 });

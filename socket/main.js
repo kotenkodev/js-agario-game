@@ -88,6 +88,7 @@ io.on('connection', (socket) => {
       };
 
       io.to('game').emit('orbSwitch', orbData);
+      io.to('game').emit('updateLeaderboard', getLeaderBoard());
     }
 
     const absorbedData = checkForPlayerCollisions(
@@ -100,6 +101,7 @@ io.on('connection', (socket) => {
 
     if (absorbedData) {
       io.to('game').emit('playerAbsorbed', absorbedData);
+      io.to('game').emit('updateLeaderboard', getLeaderBoard());
     }
   });
 
@@ -111,3 +113,17 @@ io.on('connection', (socket) => {
 });
 
 initGame();
+
+function getLeaderBoard() {
+  const leaderBoardArray = players.map((curPlayer) => {
+    if (curPlayer.playerData) {
+      return {
+        name: curPlayer.playerData.playerName,
+        score: curPlayer.playerData.score,
+      };
+    } else {
+      return {};
+    }
+  });
+  return leaderBoardArray;
+}

@@ -8,6 +8,7 @@ canvas.width = wWidth;
 canvas.height = wHeight;
 
 const player = {};
+let orbs = [];
 
 const loginModal = new bootstrap.Modal(document.querySelector('#loginModal'));
 const spawnModal = new bootstrap.Modal(document.querySelector('#spawnModal'));

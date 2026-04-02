@@ -19,6 +19,8 @@ const settings = {
 
 const players = [];
 
+let tickTockInterval;
+
 function initGame() {
   for (let i = 0; i < settings.defaultNumberOfOrbs; i++) {
     orbs.push(new Orb(settings));
@@ -26,9 +28,11 @@ function initGame() {
 }
 
 io.on('connection', (socket) => {
+  let player = {};
+
   socket.on('init', (playerObj, callback) => {
     if (players.length === 0) {
-      setInterval(() => {
+      tickTockInterval = setInterval(() => {
         io.to('game').emit('tick', players);
       }, 33);
     }
@@ -37,10 +41,31 @@ io.on('connection', (socket) => {
 
     const playerConfig = new PlayerConfig(settings);
     const playerData = new PlayerData(playerObj.playerName, settings);
-    const player = new Player(socket.id, playerConfig, playerData);
+    player = new Player(socket.id, playerConfig, playerData);
     players.push(player);
 
     callback(orbs);
+  });
+
+  socket.on('tock', (data) => {
+    speed = player.playerConfig.speed;
+    xV = player.playerConfig.xVector = data.xVector;
+    yV = player.playerConfig.yVector = data.yVector;
+
+    if ((player.playerData.locX < 5 && xV < 0) || (player.playerData.locX > 500 && xV > 0)) {
+      player.playerData.locY -= speed * yV;
+    } else if ((player.playerData.locY < 5 && yV > 0) || (player.playerData.locY > 500 && yV < 0)) {
+      player.playerData.locX += speed * xV;
+    } else {
+      player.playerData.locX += speed * xV;
+      player.playerData.locY -= speed * yV;
+    }
+  });
+
+  socket.on('disconnect', () => {
+    if (players.length === 0) {
+      clearInterval(tickTockInterval);
+    }
   });
 });
 

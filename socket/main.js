@@ -12,10 +12,12 @@ const settings = {
   defaultSpeed: 6,
   defaultSize: 6,
   defaultZoom: 1.5,
-  wordlWidth: 500,
+  worldWidth: 500,
   worldHeight: 500,
   defaultGenericOrbSize: 5,
 };
+
+const players = [];
 
 function initGame() {
   for (let i = 0; i < settings.defaultNumberOfOrbs; i++) {
@@ -24,11 +26,22 @@ function initGame() {
 }
 
 io.on('connection', (socket) => {
-  const playerConfig = new PlayerConfig(settings);
-  const playerData = new PlayerData('Player', settings);
-  const player = new Player(socket.id, playerConfig, playerData);
+  socket.on('init', (playerObj, callback) => {
+    if (players.length === 0) {
+      setInterval(() => {
+        io.to('game').emit('tick', players);
+      }, 33);
+    }
 
-  socket.emit('init', { orbs, player });
+    socket.join('game');
+
+    const playerConfig = new PlayerConfig(settings);
+    const playerData = new PlayerData(playerObj.playerName, settings);
+    const player = new Player(socket.id, playerConfig, playerData);
+    players.push(player);
+
+    callback(orbs);
+  });
 });
 
 initGame();

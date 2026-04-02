@@ -1,7 +1,3 @@
-const init = () => {
-  draw();
-};
-
 player.locX = Math.floor(500 * Math.random() + 10);
 player.locY = Math.floor(500 * Math.random() + 10);
 
@@ -15,13 +11,15 @@ const draw = () => {
 
   context.translate(camX, camY);
 
-  context.beginPath();
-  context.fillStyle = 'rgb(255, 0, 0)';
-  context.arc(player.locX, player.locY, 10, 0, 2 * Math.PI);
-  context.fill();
-  context.lineWidth = 3;
-  context.strokeStyle = 'rgb(0, 255, 0)';
-  context.stroke();
+  players.forEach((p) => {
+    context.beginPath();
+    context.fillStyle = p.playerData.color;
+    context.arc(p.playerData.locX, p.playerData.locY, p.playerData.radius, 0, 2 * Math.PI);
+    context.fill();
+    context.lineWidth = 3;
+    context.strokeStyle = 'rgb(0, 255, 0)';
+    context.stroke();
+  });
 
   orbs.forEach((orb) => {
     context.beginPath();

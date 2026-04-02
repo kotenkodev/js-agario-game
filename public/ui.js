@@ -30,4 +30,5 @@ document.querySelector('.start-game').addEventListener('click', (e) => {
   document.querySelectorAll('.hiddenOnStart').forEach((el) => {
     el.removeAttribute('hidden');
   });
+  init();
 });

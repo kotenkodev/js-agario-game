@@ -1,2 +1,2 @@
-require("./server/main");
-require("./socket/main");
+require('./server/main');
+require('./socket/main');
